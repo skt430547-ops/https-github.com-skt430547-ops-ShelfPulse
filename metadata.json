@@ -1,0 +1,6 @@
+{
+  "name": "ShelfPulse",
+  "description": "Mobile-first grocery store inventory, barcode/QR scanner, batch-level FEFO expiry tracker, and sales analytics app.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

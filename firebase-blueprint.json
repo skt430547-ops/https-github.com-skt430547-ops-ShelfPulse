@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII public store operator profile stored at users/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Operator display name.",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional profile avatar URL from Google Auth.",
+          "maxLength": 1024
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Strictly owner-only PII document storing verified Gmail and contact phone number.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching parent user document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "description": "Operator email address (Gmail).",
+          "maxLength": 254,
+          "pattern": "^$|^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "gmailVerified": {
+          "type": "boolean",
+          "description": "Server-token-enforced Gmail verification state."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Contact phone number in E.164 format or empty string.",
+          "maxLength": 16,
+          "pattern": "^$|^\\+[1-9][0-9]{6,14}$"
+        },
+        "phoneVerified": {
+          "type": "boolean",
+          "description": "Server-token-enforced Firebase Phone OTP verification state."
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Associated ShelfPulse store name.",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "gmailVerified",
+        "phoneNumber",
+        "phoneVerified",
+        "storeName",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Non-PII store operator profile keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only PII record storing Gmail and contact phone verification details."
+    }
+  }
+}

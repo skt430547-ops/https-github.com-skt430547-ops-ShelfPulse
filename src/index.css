@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #f3f1ed;
+  --color-surface: #ffffff;
+  --color-ink: #111111;
+  --color-muted: #6f6a64;
+  --color-border-soft: #d9d4cd;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f3f1ed;
+    color: #111111;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding helper for mobile bottom nav and sheets */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Quiet custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 17, 0.28);
+}
+
+/* Scanner sweep beam animation (compositor-only transform) */
+@keyframes scanBeam {
+  0%,
+  100% {
+    transform: translateY(-90px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(90px);
+    opacity: 1;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-beam {
+    animation: none;
+  }
+}
+
+/* Ensure html5-qrcode internal video fits smoothly */
+#shelfpulse-qr-reader {
+  border: none !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#shelfpulse-qr-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#shelfpulse-qr-reader__scan_region img {
+  display: none !important;
+}
+
+/* Print-ready retail invoice layout */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #shelfpulse-printable-invoice,
+  #shelfpulse-printable-invoice * {
+    visibility: visible !important;
+  }
+
+  #shelfpulse-printable-invoice {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+}
